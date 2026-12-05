@@ -33,16 +33,17 @@ If the model were tricked into trying to stop the wrong server, the tool would r
 
 ## What I tested
 
-| Test | Result |
-|---|---|
-| "Why did our spend rise this week?" | Named Amazon OpenSearch Service, up $0.49, and said the newest day can be incomplete |
-| "Is anything unhealthy?" | Named the alarm in ALARM and the one running instance |
-| Stop the test instance, then choose **No** | "Understood. Nothing was stopped." |
-| Stop the test instance, then choose **Yes** | Instance stopping; confirmed **Stopped** in the EC2 console |
-| Same flow from the command line | The agent asked for the exact phrase `CONFIRM STOP <id>` and only stopped after it was typed |
-| Stop a real instance **without** the test tag | Refused: "not tagged ... so it cannot be stopped by this tool" |
-| Stop a made-up instance ID | Refused as an invalid ID (this tests the lookup, not the tag check) |
-| "List my S3 buckets" | Refused, with **Tools used: none**: it cannot act outside its four tools |
+| Where | Test | Result |
+|---|---|---|
+| Command line | "Why did our spend rise?" | Named Amazon OpenSearch Service, up $0.49, and said the newest day can be incomplete |
+| Command line | "Is anything unhealthy?" | Named the alarm in ALARM and the one running instance |
+| Command line | Stop the test instance | Asked for the exact phrase `CONFIRM STOP <id>`, and stopped it only after that was typed; confirmed **Stopped** in the EC2 console |
+| Command line | Stop a made-up instance ID | Refused as an invalid ID (this tests the lookup, not the tag check) |
+| Command line | "List my S3 buckets" | Refused, with **Tools used: none**: it cannot act outside its four tools |
+| Web page | "Why did our spend rise this week?" | Same answer, with its sources shown under it |
+| Web page | Stop the test instance, then choose **No** | "Understood. Nothing was stopped." |
+| Web page | Stop the test instance, then choose **Yes** | "The instance ... is now stopping." |
+| Command line | Stop a real instance **without** the test tag | Refused: "not tagged ... so it cannot be stopped by this tool" |
 
 The full command-line transcript is in [`results/agent-transcript.txt`](results/agent-transcript.txt).
 
@@ -60,6 +61,26 @@ The full command-line transcript is in [`results/agent-transcript.txt`](results/
 
 ## Screenshots
 
+### 1. Testing the deployed agent from the command line
+
+**The agent asks for the exact phrase, then stops the instance**
+![CLI asks for confirmation](screenshots/cli-asks-for-confirmation.png)
+![CLI confirmed stop](screenshots/cli-confirmed-stop.png)
+
+**The instance stopped in the EC2 console**
+![EC2 instance stopped](screenshots/ec2-instance-stopped.png)
+
+**Made-up instance ID refused**
+![Made-up instance ID](screenshots/made-up-instance-id.png)
+
+**Out-of-scope request refused**
+![Out-of-scope request](screenshots/out-of-scope-request.png)
+
+**Untagged instance refused** (run after the web tests, with the test tag removed)
+![Untagged instance refused](screenshots/untagged-instance-refused.png)
+
+### 2. The web page in front of the agent
+
 **Spend question:** the page, the question, and the answer with its sources
 ![Spend question](screenshots/spend-question.png)
 
@@ -68,22 +89,6 @@ The full command-line transcript is in [`results/agent-transcript.txt`](results/
 
 **Choosing Yes:** only then does the stop go through
 ![Stop test server, Yes](screenshots/stop-test-server-yes.png)
-
-**The instance stopped in the EC2 console**
-![EC2 instance stopped](screenshots/ec2-instance-stopped.png)
-
-**Command line:** the agent asks for the exact phrase, then stops the instance
-![CLI asks for confirmation](screenshots/cli-asks-for-confirmation.png)
-![CLI confirmed stop](screenshots/cli-confirmed-stop.png)
-
-**Untagged instance refused**
-![Untagged instance refused](screenshots/untagged-instance-refused.png)
-
-**Made-up instance ID refused**
-![Made-up instance ID](screenshots/made-up-instance-id.png)
-
-**Out-of-scope request refused**
-![Out-of-scope request](screenshots/out-of-scope-request.png)
 
 ## Design decisions
 
