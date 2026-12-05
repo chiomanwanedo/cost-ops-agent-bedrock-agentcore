@@ -1,0 +1,36 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "ce:GetCostAndUsage",
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "CostExplorerReadCostAndUsage"
+        },
+        {
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "eu-west-2"
+                }
+            },
+            "Action": [
+                "cloudwatch:DescribeAlarms",
+                "ec2:DescribeInstances"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Sid": "ReadAlarmsAndInstancesInLondon"
+        },
+        {
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/lab": "w4-ops-agent"
+                }
+            },
+            "Action": "ec2:StopInstances",
+            "Resource": "arn:aws:ec2:eu-west-2:*:instance/*",
+            "Effect": "Allow",
+            "Sid": "StopOnlyLabTaggedInstances"
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "bedrock:CountTokens",
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+            ],
+            "Resource": [
+                "arn:aws:bedrock:*:ACCOUNT_ID:inference-profile/*",
+                "arn:aws:bedrock:*::foundation-model/*"
+            ],
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "logs:DescribeLogGroups",
+                "xray:PutTelemetryRecords",
+                "xray:PutTraceSegments"
+            ],
+            "Resource": "*",
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:DescribeLogStreams",
+                "logs:FilterLogEvents",
+                "logs:GetLogEvents",
+                "logs:PutLogEvents",
+                "logs:PutResourcePolicy"
+            ],
+            "Resource": "arn:aws:logs:eu-west-2:ACCOUNT_ID:log-group:/aws/bedrock-agentcore/runtimes/*",
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "bedrock-agentcore:CreateConfigurationBundle",
+                "bedrock-agentcore:DeleteConfigurationBundle",
+                "bedrock-agentcore:GetConfigurationBundle",
+                "bedrock-agentcore:GetConfigurationBundleVersion",
+                "bedrock-agentcore:ListConfigurationBundleVersions",
+                "bedrock-agentcore:ListConfigurationBundles",
+                "bedrock-agentcore:UpdateConfigurationBundle"
+            ],
+            "Resource": "arn:aws:bedrock-agentcore:*:*:configuration-bundle/*",
+            "Effect": "Allow"
+        }
+    ]
+}
